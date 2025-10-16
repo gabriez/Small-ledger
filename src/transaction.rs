@@ -28,7 +28,7 @@ pub async fn manage_transactions(
             let mut buf = vec![0; 1024];
             match stream.readable().await {
                 Ok(_) => match stream.try_read(&mut buf) {
-                    Ok(n) if n == 0 => return,
+                    Ok(0) => (),
                     Ok(n) => {
                         let tx: Transaction = serde_json::from_slice(&buf[..n]).unwrap();
                         println!("Received transaction: {:?}", tx);
@@ -88,7 +88,7 @@ impl Broadcaster {
                     ready = stream.readable() => {
                             match ready {
                                 Ok(_) => match stream.try_read(&mut buf) {
-                                Ok(n) if n == 0 => return,
+                                Ok(0) => (),
                                 Ok(n) => {
                                     let tx: Block = serde_json::from_slice(&buf[..n]).unwrap();
                                     println!("Received block: {:?}", tx);

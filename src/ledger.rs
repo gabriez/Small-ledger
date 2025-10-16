@@ -106,7 +106,7 @@ pub async fn auto_mine(
                 _ = tokio::time::sleep(tokio::time::Duration::from_secs(10)) => {
                     if !pending_transactions.is_empty() {
                         let mut ledger = shared_ledger.lock().await;
-                        let txs_to_mine = pending_transactions.drain(..).collect();
+                        let txs_to_mine = std::mem::take(&mut pending_transactions);
                         ledger.mine_block(txs_to_mine);
                         ledger.save_to_file().await.unwrap();
 

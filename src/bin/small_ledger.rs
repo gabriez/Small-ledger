@@ -4,7 +4,7 @@ use {
         ledger::{Ledger, SharedLedger, auto_mine},
         transaction::{Broadcaster, manage_transactions},
     },
-    std::{net::SocketAddr, sync::Arc},
+    std::{collections::HashMap, hash::Hash, net::SocketAddr, sync::Arc},
     tokio::{self, task::JoinSet},
 };
 
@@ -33,6 +33,8 @@ fn parse_peers(peers: &str) -> Result<Vec<SocketAddr>, String> {
 
 #[tokio::main]
 async fn main() {
+    let cache = HashMap::new();
+    while let Some(val) = cache.iter().next() {}
     let args = Args::parse();
     println!("Starting node with args: {:?}", args);
     let (block_sender, block_receiver) = tokio::sync::mpsc::channel(100);
